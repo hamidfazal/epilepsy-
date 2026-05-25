@@ -3,308 +3,540 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HIF-PHI Clinical Review: Roxadustat in CKD & Dialysis</title>
-    <!-- Tailwind CSS CDN for modern, clean layout -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        clinical: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        },
-                        slate: {
-                            800: '#1e293b',
-                        }
-                    }
-                }
+    <title>Epilepsy in Clinical Practice | Dr. Hamid Fazal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0d9488;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f1f5f9;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .header-container p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* Bio & Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .profile-card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-card .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .profile-card p {
+            font-size: 0.9rem;
+            text-align: justify;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        /* Content Styles */
+        .content {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        p, ul {
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #fdfdfd;
+        }
+
+        /* Clinical Highlights & Pearls */
+        .pearl {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .pearl-title {
+            font-weight: bold;
+            color: #14532d;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-box {
+            background-color: #fff1f2;
+            border-left: 4px solid #e11d48;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .alert-title {
+            font-weight: bold;
+            color: #4c0519;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Flowchart styling */
+        pre {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 1.5rem 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+            background: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+            .content {
+                padding: 1.5rem;
             }
         }
-    </script>
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+<body>
 
-    <!-- Header / Hero Section -->
-    <header class="bg-gradient-to-br from-clinical-900 to-clinical-700 text-white py-12 px-4 shadow-md">
-        <div class="max-w-4xl mx-auto text-center">
-            <span class="bg-clinical-600 text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full text-white">Comprehensive Clinical Review</span>
-            <h1 class="text-3xl md:text-4xl font-extrabold mt-4 mb-2">HIF-PHI (Hypoxia-Inducible Factor Prolyl Hydroxylase Inhibitors)</h1>
-            <p class="text-xl md:text-2xl text-clinical-100 font-light max-w-2xl mx-auto">Special Focus on Roxadustat in CKD & Dialysis Patients</p>
+    <header>
+        <div class="header-container">
+            <h1>Epilepsy in Clinical Practice</h1>
+            <p>A Practical Physician-Focused Lecture on Classification, Treatment Strategy & Prescribing</p>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
-
-        <!-- Executive Summary Box -->
-        <section class="bg-clinical-50 border-l-4 border-clinical-600 p-6 rounded-r-lg shadow-sm">
-            <h3 class="text-clinical-900 font-bold text-lg mb-2">Educational Summary</h3>
-            <p class="text-slate-700 text-sm md:text-base italic">
-                "Roxadustat is an oral HIF-prolyl hydroxylase inhibitor used for anemia associated with chronic kidney disease. By stabilizing hypoxia-inducible factor (HIF), it increases endogenous erythropoietin production and improves iron utilization through hepcidin reduction. It is effective in both dialysis and non-dialysis CKD patients, particularly in inflammatory or ESA-hyporesponsive states. Major advantages include oral administration and improved iron handling, while major concerns include cardiovascular safety, thrombosis, hyperkalemia, and vascular access complications. Long-term safety surveillance remains important."
-            </p>
-        </section>
-
-        <!-- Section 1: Introduction to CKD Anemia -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100">
-            <h2 class="text-2xl font-bold text-clinical-900 mb-4 border-b pb-2">1. Introduction to CKD Anemia</h2>
-            <p class="mb-4 text-slate-700">Anemia remains one of the most widespread and debilitating complications of chronic kidney disease (CKD). Traditionally, clinical management relied almost exclusively on a standard therapeutic triad:</p>
-            <ul class="list-disc pl-6 space-y-1 mb-4 text-slate-700">
-                <li><strong>Iron replacement therapy</strong> (oral or intravenous)</li>
-                <li><strong>Erythropoiesis-stimulating agents (ESAs)</strong>: including epoetin alfa, darbepoetin alfa, and methoxy polyethylene glycol-epoetin beta</li>
-                <li><strong>Blood transfusions</strong> reserved strictly for acute or refractory cases</li>
-            </ul>
-            <p class="text-slate-700">The breakthrough discovery of cellular oxygen-sensing pathways led directly to the development of a completely novel therapeutic class: <strong>HIF-PHIs (Hypoxia-Inducible Factor Prolyl Hydroxylase Inhibitors)</strong>. These small, oral agents stimulate endogenous erythropoiesis by precisely mimicking physiologic hypoxia signaling. As the first widely adopted drug in this class, <strong>Roxadustat</strong> has expanded globally across Pakistan, China, Japan, India, and parts of Europe, though it remains a subject of safety debate within the United States.</p>
-        </section>
-
-        <!-- Section 2: HIF Pathway Physiology & MOA -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 space-y-6">
-            <div>
-                <h2 class="text-2xl font-bold text-clinical-900 mb-3 border-b pb-2">2. HIF Pathway Physiology</h2>
-                <p class="text-slate-700 mb-3">The mechanism hinges completely on cellular oxygen adaptation thresholds:</p>
-                <ul class="list-disc pl-6 space-y-2 text-slate-700">
-                    <li><strong>Normoxia (Normal Oxygen):</strong> HIF-&alpha; is rapidly hydroxylated by prolyl hydroxylase domain (PHD) enzymes, targeting it for immediate proteasomal degradation.</li>
-                    <li><strong>Hypoxia (Low Oxygen):</strong> PHD enzymes become inactive. This allows HIF-&alpha; to accumulate, translocate straight to the nucleus, and form a functional transcription complex that activates essential genes, including erythropoietin (EPO), iron metabolism genes, and angiogenesis genes.</li>
-                </ul>
-            </div>
-
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                <h3 class="text-clinical-900 font-bold text-base mb-2">Mechanism of Action of HIF-PHIs</h3>
-                <p class="text-slate-700 mb-2">By competitive inhibition of PHD enzymes, HIF-PHIs artificially stabilize HIF-&alpha; regardless of ambient systemic oxygen saturation. This triggers a highly coordinated down-stream physiological cascade:</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 text-sm text-slate-700">
-                    <div class="bg-white p-3 rounded shadow-xs border-l-2 border-emerald-500">✓ Stabilization of HIF-&alpha;</div>
-                    <div class="bg-white p-3 rounded shadow-xs border-l-2 border-emerald-500">✓ Up-regulated endogenous EPO production</div>
-                    <div class="bg-white p-3 rounded shadow-xs border-l-2 border-emerald-500">✓ Marked reductions in systemic Hepcidin</div>
-                    <div class="bg-white p-3 rounded shadow-xs border-l-2 border-emerald-500">✓ Improved duodenal iron absorption & transport</div>
-                </div>
-                <p class="mt-4 text-xs md:text-sm text-slate-600 bg-clinical-50 p-2 rounded"><strong>Clinical Distinction:</strong> Unlike traditional ESAs which trigger massive, supraphysiologic plasma EPO peaks, HIF-PHIs elicit lower, highly physiologic fluctuations while concurrently optimizing systemic iron handling.</p>
-            </div>
-        </section>
-
-        <!-- Section 3: Currently Available HIF-PHIs -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100">
-            <h2 class="text-2xl font-bold text-clinical-900 mb-4 border-b pb-2">3. Currently Available HIF-PHIs</h2>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm md:text-base">
-                    <thead>
-                        <tr class="bg-clinical-900 text-white">
-                            <th class="p-3 font-semibold">Drug Name</th>
-                            <th class="p-3 font-semibold">Global Clinical Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200">
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Roxadustat</td>
-                            <td class="p-3 text-slate-700">Most widely adopted and clinically utilized agent internationally.</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Daprodustat</td>
-                            <td class="p-3 text-slate-700">Approved for clinical use across several major global regions.</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Vadadustat</td>
-                            <td class="p-3 text-slate-700">Maintains select regulatory approvals.</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Molidustat</td>
-                            <td class="p-3 text-slate-700">Available within limited international markets.</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Enarodustat</td>
-                            <td class="p-3 text-slate-700">Clinically approved and utilized primarily in Japan.</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-medium text-clinical-700">Desidustat</td>
-                            <td class="p-3 text-slate-700">Approved and distributed in India.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Section 4: Why Roxadustat Became Important & Pharmacology -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 space-y-6">
-            <div>
-                <h2 class="text-2xl font-bold text-clinical-900 mb-3 border-b pb-2">4. Core Clinical Advantages Over Traditional ESAs</h2>
-                <p class="text-slate-700 mb-2">Traditional ESA therapies display distinct limitations, including pronounced resistance patterns during chronic systemic inflammation, malnutrition, high-hepcidin baseline states, and acute infections. Supraphysiologic doses are further associated with increased risk for stroke, absolute hypertension, and profound cardiovascular complications.</p>
-                <p class="text-slate-700">Roxadustat fundamentally circumvents several of these pathways by modulating <strong>hepcidin and iron mobilization</strong>. In CKD, chronic inflammatory states stimulate Interleukin-6 (IL-6), which markedly up-regulates hepcidin. Elevated hepcidin effectively traps iron within macrophages, causing a profound <em>functional iron deficiency</em> where serum ferritin appears normal but iron remains completely unavailable for active erythropoiesis. Roxadustat consistently lowers hepcidin, liberating iron store reserves.</p>
-            </div>
-
-            <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
-                <h3 class="text-clinical-900 font-bold text-base mb-3">Pharmacokinetics & Pharmacology Overview</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <p><strong class="text-slate-900">Route of Administration:</strong> Oral Tablet</p>
-                    <p><strong class="text-slate-900">Standard Dosing Frequency:</strong> Typically 3 times weekly (synchronized with dialysis schedules or adjusted via protocol)</p>
-                    <p><strong class="text-slate-900">Primary Metabolism:</strong> Main hepatic clearance pathways</p>
-                    <p><strong class="text-slate-900">Elimination Half-Life:</strong> Approximately 10–15 hours (subject to variable patient baselines)</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 5: Dialysis vs Non-Dialysis Patient Profiles -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 space-y-6">
-            <h2 class="text-2xl font-bold text-clinical-900 mb-2 border-b pb-2">5. Clinical Application & Trial Evidence</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-2">
-                    <h3 class="text-clinical-700 font-bold text-lg">Dialysis Dependencies</h3>
-                    <p class="text-slate-700 text-sm">Dialysis populations present severe chronic inflammation, ongoing blood loss, and ESA hyporesponsiveness. Massive global Phase III trial networks—including <strong>ROCKIES, HIMALAYAS, SIERRAS, and PYRENEES</strong>—validated Roxadustat's definitive non-inferiority to standard epoetin alfa and darbepoetin alfa. Trials confirmed effective, long-term hemoglobin maintenance along with vastly superior hepcidin reduction metrics.</p>
-                </div>
-                <div class="space-y-2">
-                    <h3 class="text-clinical-700 font-bold text-lg">Non-Dialysis CKD (Stages 3–5)</h3>
-                    <p class="text-slate-700 text-sm">In non-dialysis settings, Roxadustat offers highly effective outpatient care. Large meta-analyses confirm robust hemoglobin improvement over placebo. Crucially, oral administration delays or completely avoids the clinical need for injectable ESAs, ensuring simplified management for rural, remote, or vascular-access-compromised patient demographics.</p>
-                </div>
-            </div>
-
-            <div class="bg-clinical-50 p-4 rounded-lg border border-clinical-100 text-sm">
-                <span class="font-bold text-clinical-900">Target Hemoglobin Thresholds:</span> Clinical guidelines match traditional ESA targets—recommending steady maintenance within <strong>10.0 – 11.5 g/dL</strong> while strictly avoiding rapid corrections or elevations exceeding 13.0 g/dL.
-            </div>
-        </section>
-
-        <!-- Section 6: Comprehensive Comparison Table -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100">
-            <h2 class="text-2xl font-bold text-clinical-900 mb-4 border-b pb-2">6. Head-to-Head Comparison: Roxadustat vs. Traditional ESAs</h2>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="bg-slate-800 text-white">
-                            <th class="p-3 font-semibold">Clinical Feature</th>
-                            <th class="p-3 font-semibold text-clinical-100">Roxadustat (HIF-PHI)</th>
-                            <th class="p-3 font-semibold">Traditional ESAs</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">Route of Administration</td>
-                            <td class="p-3 bg-clinical-50/50">Oral Tablet</td>
-                            <td class="p-3">Subcutaneous or Intravenous Injection</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">Erythropoietin Stimulation</td>
-                            <td class="p-3 bg-clinical-50/50">Endogenous, physiologic levels</td>
-                            <td class="p-3">Exogenous, supraphysiologic spikes</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">Hepcidin Regulation</td>
-                            <td class="p-3 bg-clinical-50/50">Direct reduction (improves iron release)</td>
-                            <td class="p-3">Minimal or negligible direct effect</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">Efficacy in Inflammation</td>
-                            <td class="p-3 bg-clinical-50/50">Maintains high efficacy thresholds</td>
-                            <td class="p-3">Reduced efficacy (hyporesponsiveness)</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">Concomitant IV Iron Demand</td>
-                            <td class="p-3 bg-clinical-50/50">Frequently minimized or reduced</td>
-                            <td class="p-3">Typically elevated and ongoing</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3 font-semibold">FDA Regulatory Status</td>
-                            <td class="p-3 bg-clinical-50/50">Not approved (due to CV safety safety signals)</td>
-                            <td class="p-3">Fully approved with established profiles</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Section 7: Safety, Contraindications & Monitoring -->
-        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 space-y-6">
-            <h2 class="text-2xl font-bold text-clinical-900 mb-2 border-b pb-2">7. Adverse Effects & Regulatory Context</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-amber-50/50 p-4 rounded-lg border border-amber-200">
-                    <h4 class="font-bold text-amber-900 text-sm uppercase tracking-wider mb-2">Common Adverse Profile</h4>
-                    <p class="text-xs md:text-sm text-slate-700">Nausea, transient diarrhea, headache, fatigue, systemic hypertension, and hyperkalemia baseline spikes.</p>
-                </div>
-                <div class="bg-red-50 p-4 rounded-lg border border-red-200 md:col-span-2">
-                    <h4 class="font-bold text-red-900 text-sm uppercase tracking-wider mb-2">Major Safety & Cardiovascular Concerns</h4>
-                    <p class="text-xs md:text-sm text-slate-700"><strong>MACE & Thrombosis:</strong> The US FDA explicitly withheld approval based on critical safety data indicating enhanced Major Adverse Cardiovascular Events (MACE), stroke, and <em>vascular access thrombosis</em> (clotting within arteriovenous fistulas/grafts) in dialysis patients.</p>
-                </div>
-            </div>
-
-            <div class="border-l-4 border-amber-500 bg-slate-50 p-4 rounded-r text-sm">
-                <strong>Theoretical Risks of Sustained Pan-HIF Activation:</strong> Long-term pharmacovigilance data continues to evaluate potential down-stream oncogenic risks, tumor progression pathways, shifts in pulmonary hypertension, rapid retinopathy progression, and renal cyst development.
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2">
-                <div class="bg-white border border-slate-200 p-4 rounded-lg">
-                    <h4 class="font-bold text-clinical-900 mb-2">Absolute Contraindications</h4>
-                    <p class="text-slate-600 text-xs md:text-sm">Active malignancies, recent thrombotic history, uncontrolled baseline hypertension, severe hepatic impairment, or recent acute myocardial infarction/stroke events.</p>
-                </div>
-                <div class="bg-white border border-slate-200 p-4 rounded-lg">
-                    <h4 class="font-bold text-clinical-900 mb-2">Essential Monitoring Protocols</h4>
-                    <p class="text-slate-600 text-xs md:text-sm">Check CBC, ferritin, TSAT, potassium, liver function, and blood pressure before starting. Monitor hemoglobin every 2–4 weeks initially, alongside routine iron and potassium checks.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 8: Clinical Pearls & References -->
-        <section class="bg-slate-900 text-white p-6 md:p-8 rounded-xl shadow-lg space-y-6">
-            <div>
-                <h2 class="text-xl md:text-2xl font-bold text-clinical-100 mb-3">Key Clinical Pearls</h2>
-                <ul class="list-disc pl-6 space-y-2 text-sm md:text-base text-slate-300">
-                    <li>Roxadustat is a physiologically elegant, highly effective oral treatment option for managing anemia in chronic kidney disease.</li>
-                    <li>Its strongest clinical role is in <strong>dialysis patients with pronounced ESA resistance</strong> or functional iron deficiencies driven by inflammation.</li>
-                    <li>Careful patient selection and ongoing safety monitoring remain vital due to thrombotic and cardiovascular risks.</li>
-                    <li><em>Note:</em> Roxadustat does not replace iron; severe absolute iron deficiencies still require direct iron replacement therapy.</li>
-                </ul>
-            </div>
-
-            <div class="border-t border-slate-700 pt-4">
-                <h4 class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Key References & Literature Core</h4>
-                <ul class="text-xs text-slate-400 space-y-1 list-none">
-                    <li>• European Renal Best Practice (ERBP) positioning review on clinical HIF-PHIs.</li>
-                    <li>• Pooled Phase III clinical safety analyses of Roxadustat in inflammatory cohorts.</li>
-                    <li>• Academic meta-analyses evaluating long-term cardiovascular profiles of HIF-PHIs.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Author Profile Section -->
-        <hr class="border-slate-200 my-12" />
+    <div class="main-container">
         
-        <section class="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm">
-            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
-                <!-- Professional Portrait Image Block -->
-                <div class="shrink-0">
-                    <img src="https://i.ibb.co/k61s6NgY/IMG-20251108-WA0023.jpg" 
-                         alt="Dr. Hamid Fazal" 
-                         class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover shadow-md border-2 border-clinical-100 mx-auto" />
-                </div>
-                
-                <div class="space-y-3 text-center md:text-left">
-                    <div>
-                        <h2 class="text-2xl font-bold text-clinical-900">Dr. Hamid Fazal</h2>
-                        <p class="text-sm text-clinical-600 font-medium tracking-wide">MBBS, MD (USA), PGD (Nutrition)</p>
-                    </div>
-                    
-                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
-                        Dr. Hamid Fazal is a physician working at the intersection of chronic disease and mental health. He has extensive clinical experience in ICU medicine, chronic kidney disease (CKD), and dialysis care, including serving for four years as an OPD In-charge managing complex patients presenting with CKD, diabetes, and hypertension. 
-                    </p>
-                    
-                    <p class="text-sm md:text-base text-slate-600 leading-relaxed">
-                        In addition to his chronic disease background, he is actively involved in psychiatry community outreach, providing specialized care for individuals with neurodevelopmental and neurocognitive disorders such as epilepsy, cerebral palsy, intellectual disability, and challenging behavioral conditions. 
-                    </p>
-                    
-                    <p class="text-sm md:text-base text-slate-600 leading-relaxed italic">
-                        His core academic and clinical domains include neuropsychiatry, cognitive aging, dementia, targeted nutritional medicine, and the psychiatric manifestations of chronic medical illnesses. Dr. Fazal is deeply passionate about leveraging advanced AI-assisted systems and evidence-based methodologies to build universally accessible medical education platforms for clinicians and students globally, while actively advocating for the expansion of dedicated community support networks for special-needs children.
-                    </p>
-                </div>
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="https://i.ibb.co/VW8gd4ny/IMG-20260406-WA0012.jpg" alt="Dr. Hamid Fazal" class="profile-img">
+                <h3>Dr. Hamid Fazal</h3>
+                <div class="subtitle">MBBS, MD (USA), PGD (Nutrition)</div>
+                <p>Dr. Hamid Fazal is a physician working at the intersection of chronic disease and mental health. He has experience in ICU medicine, CKD and dialysis care, and served for four years as OPD In-charge managing patients with chronic kidney disease, diabetes, and hypertension. He is also involved in psychiatry community outreach services, including care for neurodevelopmental disorders. His interests include neuropsychiatry, cognitive aging, dementia, and nutrition in chronic disease.</p>
             </div>
-        </section>
+        </aside>
 
-    </main>
+        <main class="content">
+            
+            <h2>1. Definition</h2>
+            <p>Epilepsy is a chronic neurological disorder characterized by a persistent predisposition to generate unprovoked seizures. Diagnosis is usually made after:</p>
+            <ul>
+                <li><strong>&ge; 2</strong> unprovoked seizures <strong>&gt; 24 hours</strong> apart OR</li>
+                <li><strong>1</strong> unprovoked seizure with a high recurrence risk OR</li>
+                <li>Diagnosis of an explicit epilepsy syndrome</li>
+            </ul>
 
-    <!-- Footer -->
-    <footer class="bg-slate-800 text-slate-400 text-xs py-6 text-center border-t border-slate-700 mt-12">
-        <p>&copy; 2026 Dr. Hamid Fazal. Built for educational and professional clinician reference. Hosted via GitHub Pages.</p>
+            <h2>2. Practical Seizure Classification (ILAE Simplified)</h2>
+            
+            <h3>A. Focal Onset Seizures</h3>
+            <p>Originates within networks limited to one hemisphere.</p>
+            <ul>
+                <li><strong>Types:</strong> Focal aware, Focal impaired awareness, Focal to bilateral tonic-clonic.</li>
+                <li><strong>Common Causes:</strong> Stroke, Tumor, Mesial temporal sclerosis, Trauma, Cortical dysplasia.</li>
+                <li><strong>Preferred Drugs:</strong> Lamotrigine, Levetiracetam, Carbamazepine, Oxcarbazepine, Lacosamide.</li>
+            </ul>
+
+            <h3>B. Generalized Seizures</h3>
+            <p>Involve networks distributed across both hemispheres from onset.</p>
+            <ul>
+                <li><strong>Types:</strong> Tonic-clonic, Absence, Myoclonic, Atonic, Tonic, Clonic.</li>
+                <li><strong>Preferred Drugs:</strong> Valproate, Levetiracetam, Lamotrigine, Topiramate.</li>
+            </ul>
+            <div class="alert-box">
+                <div class="alert-title">⚠️ Contraindicated / Avoid</div>
+                Carbamazepine and phenytoin may worsen <strong>Absence seizures</strong> and <strong>Juvenile myoclonic epilepsy</strong>.
+            </div>
+
+            <h3>C. Unknown Onset</h3>
+            <p>Often initially encountered and stabilized in emergency settings when baseline info is missing.</p>
+
+            <h2>3. Epilepsy Syndromes Physicians Should Recognize</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Syndrome</th>
+                            <th>Key Features</th>
+                            <th>First-line Therapy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Juvenile Myoclonic Epilepsy</strong></td>
+                            <td>Morning myoclonus + GTC seizures</td>
+                            <td>Valproate (men), Levetiracetam/Lamotrigine (women)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Childhood Absence Epilepsy</strong></td>
+                            <td>Staring spells</td>
+                            <td>Ethosuximide</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temporal Lobe Epilepsy</strong></td>
+                            <td>Déjà vu, automatisms</td>
+                            <td>Lamotrigine / Levetiracetam</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lennox-Gastaut</strong></td>
+                            <td>Multiple seizure types + cognitive impairment</td>
+                            <td>Valproate + adjunctive therapy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>4. Initial Evaluation Before Starting Therapy</h2>
+            <ul>
+                <li><strong>History:</strong> True seizure vs syncope/psychogenic, Presence of aura, Sleep deprivation, Alcohol/drug use, baseline Medication adherence.</li>
+                <li><strong>Investigations:</strong> MRI brain (preferred), EEG, CBC, CMP (Sodium, calcium, magnesium, glucose), and Pregnancy test when appropriate.</li>
+            </ul>
+            <div class="alert-box">
+                <div class="alert-title">🚨 Red Flags (Require urgent exploration)</div>
+                New focal deficit, Fever/meningitis signs, Immunocompromised status, Cancer history, or Elderly new-onset seizure.
+            </div>
+
+            <h2>5. Core Principles of Antiepileptic Drug (AED/ASM) Therapy</h2>
+            <div class="pearl">
+                <div class="pearl-title">Primary Clinical Goal</div>
+                Achieve complete seizure freedom with the absolute minimal adverse effects possible.
+            </div>
+
+            <h2>6. Practical Treatment Strategy</h2>
+            <p><strong>STEP 1 — Identify Seizure Type Correctly:</strong> This is the most critical checkpoint. Wrong classification leads to the wrong drug choice, resulting in worsening seizures (e.g., Carbamazepine worsening generalized epilepsy while Valproate treats it broadly).</p>
+            <p><strong>STEP 2 — Start MONOTHERAPY First:</strong> Most patients can be effectively managed with a single drug. Benefits include fewer interactions, better patient adherence, lower cognitive burden, lower teratogenicity risk, and simpler clinical monitoring.</p>
+            <p><strong>STEP 3 — Start Low, Go Slow:</strong> Exercise heightened caution and slower titration steps in the elderly, or those presenting with CKD, liver disease, intellectual disability, or pre-existing polypharmacy.</p>
+            <p><strong>STEP 4 — Titrate to Clinical Response:</strong> Treat the actual patient, not just serum lab levels. Increase gradually until seizure freedom is achieved or dose-limiting side effects appear.</p>
+
+            <h2>7. First-Line Drug Selection (High-Yield Clinical Table)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clinical Situation</th>
+                            <th>Preferred Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Focal epilepsy</td><td>Lamotrigine, Levetiracetam</td></tr>
+                        <tr><td>Generalized tonic-clonic</td><td>Valproate, Levetiracetam</td></tr>
+                        <tr><td>Elderly</td><td>Lamotrigine, Lacosamide</td></tr>
+                        <tr><td>Women of childbearing age</td><td>Lamotrigine, Levetiracetam</td></tr>
+                        <tr><td>CKD</td><td>Valproate, Lamotrigine (with precise dose considerations)</td></tr>
+                        <tr><td>Hepatic disease</td><td>Levetiracetam</td></tr>
+                        <tr><td>Obesity / Migraine comorbidity</td><td>Topiramate</td></tr>
+                        <tr><td>Bipolar disorder comorbidity</td><td>Valproate, Lamotrigine</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>8. Major Anti-Seizure Medicines (Physician-Oriented)</h2>
+            
+            <h3>Levetiracetam</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Minimal drug-drug interactions, rapid titration, ideal in ICU setups, broad-spectrum profile.</li>
+                <li><strong>Problems:</strong> Irritability, behavioral aggression, worsening of underlying depression/anxiety.</li>
+                <li><strong>Clinical Pearl:</strong> Excellent safety profile in medically complex or multi-morbid patients.</li>
+            </ul>
+
+            <h3>Lamotrigine</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Cognitively "clean", built-in mood-stabilizing effects, friendlier safety profile in pregnancy.</li>
+                <li><strong>Problems:</strong> Risk of benign rash or severe Stevens-Johnson syndrome (SJS). Requires highly deliberate, slow titration.</li>
+                <li><strong>Important:</strong> Valproate dramatically increases circulating lamotrigine levels; co-prescription requires dose reduction.</li>
+            </ul>
+
+            <h3>Valproate</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Unmatched broad-spectrum efficacy; clinically the best option for generalized epilepsy.</li>
+                <li><strong>Problems:</strong> Weight gain, tremors, hair loss, PCOS risk, hepatotoxicity, and high teratogenicity.</li>
+                <li><strong>Avoid:</strong> Strictly avoid if possible in women of childbearing potential.</li>
+            </ul>
+
+            <h3>Carbamazepine</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Highly effective focal seizure drug.</li>
+                <li><strong>Problems:</strong> Hyponatremia, extensive drug interactions, leukopenia, accelerated osteoporosis.</li>
+                <li><strong>Mechanism Note:</strong> Strong hepatic CYP enzyme inducer.</li>
+            </ul>
+
+            <h3>Lacosamide</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Generally well-tolerated with excellent adjunctive efficacy.</li>
+                <li><strong>Problems:</strong> PR interval prolongation, dizziness. Monitor ECG in cardiac patients.</li>
+            </ul>
+
+            <h3>Topiramate</h3>
+            <ul>
+                <li><strong>Advantages:</strong> Promotes weight loss, offers prophylactic migraine benefits.</li>
+                <li><strong>Problems:</strong> Cognitive slowing ("word-finding difficulties"), kidney stones, metabolic acidosis.</li>
+            </ul>
+
+            <h2>9. What To Do When First Drug Fails</h2>
+            <p>Always stop and investigate <strong>WHY</strong> it failed before blindly changing components:</p>
+            <ul>
+                <li>Is it a wrong initial diagnosis? (e.g., Syncope, PNES, or sleep disorder mimicking epilepsy)</li>
+                <li>Is it an incorrect seizure classification?</li>
+                <li>Is it a hidden non-adherence or inadequate dosing issue?</li>
+                <li>Are there unaddressed lifestyle triggers (e.g., alcohol, extreme sleep deprivation)?</li>
+            </ul>
+
+            <h2>10. Practical Algorithm When Monotherapy Fails</h2>
+            <ul>
+                <li><strong>Scenario 1 (Partial Response + Well Tolerated):</strong> Optimize and maximize the current drug's dose first.</li>
+                <li><strong>Scenario 2 (Ineffective but Tolerated):</strong> Switch to an alternative monotherapy (e.g., Levetiracetam &rarr; Lamotrigine) via a careful, slow cross-taper.</li>
+                <li><strong>Scenario 3 (Partial efficacy but not seizure-free):</strong> Add a secondary drug rationally ("rational polytherapy").</li>
+            </ul>
+
+            <h2>11. Rational Polytherapy</h2>
+            <p>The core objective is using complementary mechanisms of action with completely non-overlapping toxicities.</p>
+            
+            <h3>Good Combinations</h3>
+            <ul>
+                <li><strong>Levetiracetam + Lamotrigine:</strong> Common, highly effective practical clinical pairing.</li>
+                <li><strong>Valproate + Lamotrigine:</strong> Possesses synergistic efficacy (exercise caution with dosing).</li>
+                <li><strong>Lacosamide + Levetiracetam / Topiramate + Valproate</strong></li>
+            </ul>
+
+            <h3>Poor Combinations (Avoid)</h3>
+            <ul>
+                <li><strong>Carbamazepine + Phenytoin:</strong> Compounding toxicity profiles and chaotic competitive drug interactions.</li>
+                <li><strong>Excess Sodium-Channel Blockers combined:</strong> Triggers profound dizziness, ataxia, and double vision.</li>
+            </ul>
+
+            <h2>12. Definition of Drug-Resistant Epilepsy</h2>
+            <p>Defined as the failure of <strong>two appropriately chosen, adequately dosed, and properly tolerated</strong> medication regimens to achieve sustained seizure freedom. When met, consider prompt epilepsy center referral.</p>
+
+            <h2>13. When To Refer</h2>
+            <p>Refer patients early for advanced interventions like Epilepsy surgery evaluations, Vagus Nerve Stimulation (VNS), Responsive Neurostimulation (RNS), or specialized Ketogenic diets. This is crucial for mesial temporal epilepsy, clear structural MRI lesions, or frequent recurrent hospitalizations.</p>
+
+            <h2>14. Important Drug Interactions</h2>
+            <ul>
+                <li><strong>Enzyme Inducers (Carbamazepine, Phenytoin, Phenobarbital):</strong> Markedly reduce the efficacy of oral contraceptives (OCPs), anticoagulants, antipsychotics, and systemic steroids.</li>
+                <li><strong>Valproate:</strong> Inhibits metabolism and dramatically increases levels of Lamotrigine and Phenobarbital, spiking severe toxicity and rash risks.</li>
+            </ul>
+
+            <h2>15. Prescribing in Special Populations</h2>
+            <p><strong>A. Pregnancy:</strong> Avoid valproate. Preferred selections include Lamotrigine and Levetiracetam. Always co-prescribe high-dose Folic Acid and monitor drug levels closely each trimester.</p>
+            <p><strong>B. Elderly:</strong> Favor Lamotrigine, Lacosamide, or Levetiracetam. Avoid heavily sedating or polypharmacy-dependent regimens.</p>
+            <p><strong>C. CKD:</strong> Explicitly adjust maintenance doses down for Levetiracetam, Gabapentin, and Pregabalin to avoid toxic drug accumulation causing acute encephalopathy.</p>
+            <p><strong>D. Liver Disease:</strong> Avoid or use extreme caution with Valproate and Carbamazepine. Levetiracetam stands as a safer alternative.</p>
+
+            <h2>16. Side Effect Framework for Physicians</h2>
+            <ul>
+                <li><strong>Cognitive Damping:</strong> Topiramate, Benzodiazepines, Phenobarbital.</li>
+                <li><strong>Mood/Psychiatric Shifts:</strong> Levetiracetam, Perampanel.</li>
+                <li><strong>Weight Gain:</strong> Valproate, Pregabalin | <strong>Weight Loss:</strong> Topiramate, Zonisamide.</li>
+                <li><strong>Accelerated Bone Disease:</strong> Phenytoin, Carbamazepine, Phenobarbital. (Supplement prophylactically with Vitamin D and Calcium).</li>
+            </ul>
+
+            <h2>17. Status Epilepticus (Essential Prescribing Sequence)</h2>
+            <ul>
+                <li><strong>First-line (Emergent Benzodiazepines):</strong> IV Lorazepam or IV/Rectal Diazepam.</li>
+                <li><strong>Second-line (Urgent Antiepileptics):</strong> IV Levetiracetam, IV Valproate, or IV Fosphenytoin.</li>
+                <li><strong>Refractory Status:</strong> Transition immediately to continuous ICU infusions of Midazolam or Propofol with full airway management.</li>
+            </ul>
+
+            <h2>18. When Can Anti-Seizure Drugs Be Stopped?</h2>
+            <p>Consider structured withdrawal only after <strong>&ge; 2–5 years of complete seizure freedom</strong>, coupled with a completely normalized tracking EEG and a low-risk syndrome profile. Taper down gradually over several months. High-risk markers for recurrence include structural underlying lesions, JME, or persistent abnormal EEGs.</p>
+
+            <h2>19. Counseling Points Physicians Often Forget</h2>
+            <ul>
+                <li><strong>Sleep:</strong> Advise that acute sleep deprivation serves as a major, direct seizure threshold lowerer.</li>
+                <li><strong>Alcohol:</strong> Withdrawal and heavy consumption drastically lower threshold indices.</li>
+                <li><strong>Driving:</strong> Must explicitly review and strictly document local DMV legal driving restriction timelines.</li>
+                <li><strong>SUDEP (Sudden Unexpected Death in Epilepsy):</strong> Discuss compassionately with high-risk groups (nocturnal seizures, frequent tonic-clonic episodes, poor compliance).</li>
+            </ul>
+
+            <h2>20. High-Yield Modern Clinical Pearls</h2>
+            <div class="pearl">
+                <ul>
+                    <li>“Broad-spectrum” drugs are vastly safer empirical choices when clear seizure classification is uncertain.</li>
+                    <li>Failure of the first ASM trial does <strong>NOT</strong> automatically equate to refractory epilepsy.</li>
+                    <li>Psychiatric comorbidities strongly modulate overall epilepsy therapeutic outcomes.</li>
+                    <li>Cognitive adverse effects often ruin quality of life more than mild, occasional residual seizures.</li>
+                    <li>Polytherapy must be mathematically deliberate, never additive clinical chaos.</li>
+                </ul>
+            </div>
+
+            <h2>21. Simple Practical Treatment Flow</h2>
+            <pre>
+Identify seizure type
+        ↓
+Choose appropriate monotherapy
+        ↓
+Start low, titrate slowly
+        ↓
+Seizure free?
+   ↓ Yes → Continue therapy
+   ↓ No
+Optimize dose / verify adherence
+        ↓
+Still uncontrolled?
+        ↓
+Switch monotherapy OR initiate rational add-on
+        ↓
+Failure of 2 appropriate, well-dosed ASMs
+        ↓
+Classify as Drug-Resistant Epilepsy → Refer immediately
+            </pre>
+
+            <h2>22. Suggested Modern First-Line Prescribing Philosophy</h2>
+            <p>Modern epileptologists heavily favor <strong>Lamotrigine, Levetiracetam, and Lacosamide</strong> (for focal sets) or <strong>Valproate (men), Levetiracetam, and Lamotrigine</strong> (for generalized cases) over legacy choices like Phenytoin or Phenobarbital due to superior comparative tolerability, reduced long-term organ toxicities, and predictable drug interaction dynamics.</p>
+
+            <h2>23. Key Take-Home Messages</h2>
+            <p>Correct seizure classification forms the entire foundation of care. Strive for monotherapy first, titrate cleanly to clinical effect, optimize combination therapy rationally when needed, and do not delay referring drug-resistant cases for advanced therapeutic options.</p>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Dr. Hamid Fazal, MBBS, MD. Medical Education Resources Resource Portal.</p>
     </footer>
 
 </body>
 </html>
+
